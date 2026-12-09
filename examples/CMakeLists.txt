@@ -75,14 +75,6 @@ set_target_properties(DexCapDemo_C PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${TARGET
 if(UNIX)
     add_custom_target(COPY_CONF_FILE ALL
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
-        COMMAND ${CMAKE_COMMAND} -E copy ${PROJECT_SOURCE_DIR}/../conf/config.yaml ${TARGET_DIR}/config.yaml
         COMMAND ${CMAKE_COMMAND} -E copy ${PROJECT_SOURCE_DIR}/../conf/env_setup.sh ${TARGET_DIR}/env_setup.sh
     )
-else()
-    add_custom_target(COPY_TARGET_FILES_WIN ALL
-        WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
-        COMMAND ${CMAKE_COMMAND} -E copy
-            ${PROJECT_SOURCE_DIR}/../conf/config.yaml
-            ${TARGET_DIR}/config.yaml
-        )
 endif()
